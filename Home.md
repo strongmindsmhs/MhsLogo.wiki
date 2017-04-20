@@ -1,17 +1,43 @@
-### Project Description
+### Compile
+Project comes complete with needed NuGet packages. Just download and compile (VS2010 / .NET 4.0+)
 
-This C# project is an example on using LL(1) parsing techniques to create a small [LOGO](http://en.wikipedia.org/wiki/Logo_(programming_language)) parser, which translates simple LOGO programming constructs to executable drawing instructions for interpretation in a MVVM WPF UI.
+### LOGO commands
 
-The project is the output of a small mini blog series:
+| Command | Description |
+| ------- | ----------- |
+| CLEAR | Clears the drawing surface and positions the turtle at the canvas center |
+| FORWARD <Number> | Draws a line <Number> pixels in current direction |
+| BACK | Draws a line <Number> pixels in opposite direction |
+| LEFT <Number> | Turns direction <Number> degrees left |
+| RIGHT<Number> | Turns direction <Number> degrees right |
+| REPEAT <Number> { [ } <Commands> ](_}-_Commands_-)  | Repeats <Number> times the commands enclosed in {"[ ](-)"} |
+| MOVETO <Number> , <Number> | Moves turtle to given position (X,Y) |
+The drawing canvas has its lower left corner as (0,0). The canvas size is (500, 400).
+Only positive integer numbers are allowed.
 
-Part 1: [Scanner](http://blog.strongminds.dk/post/2012/11/30/Writing-a-small-parser-interpreter-(Part-1).aspx)
+### LOGO routines
+TO <Routine name>
+<Commands>
+END
 
-Part 2: [Parser](http://blog.strongminds.dk/post/2012/12/07/Writing-(Part-2-Parser).aspx)
+To call the routine, just refer to it by name.
 
-Part 3: [Semantics and UI](http://blog.strongminds.dk/post/2013/01/19/Writing-a-small-parser-interpreter-(Part-3-Semantic-processing-and-simple-WPF-MVVM-UI).aspx)
+### LOGO examples
+To get started (from file \MhsLogoParser\MhsLogoTests\LogoExamples.txt)
 
-**Project open to participation - please chip in!**
+_Square_: {{ 
+  REPEAT 4 [ FORWARD 100 LEFT 90 ](-FORWARD-100-LEFT-90-) }}
 
+_Flower_: {{ 
+  TO RECTANGLE
+    REPEAT 4 [ FORWARD 100 RIGHT 90 ](-FORWARD-100-RIGHT-90-)
+  END
+  REPEAT 36 [ RECTANGLE RIGHT 10 ](-RECTANGLE-RIGHT-10-) }}
 
+_Fans_: {{ 
+  REPEAT 36 [ 
+    REPEAT 4 [ 
+      RIGHT 90 FORWARD 30 RIGHT 90 FORWARD 60 RIGHT 90 FORWARD 90 ] 
+    RIGHT 15 ] }}
 
-
+Please supply more examples as project grows in capability.
